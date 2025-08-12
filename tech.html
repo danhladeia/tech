@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maratona Tech 2025 - Apresentação</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f2f5; /* Fundo claro para o design */
+            color: #333;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slide-container {
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+            height: 100vh;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            padding: 50px;
+            position: absolute;
+            background: white;
+            transition: all 0.5s ease;
+            transform: translateX(100%);
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slide.active {
+            display: flex;
+            transform: translateX(0);
+        }
+        
+        .slide h1 {
+            font-size: 3.5em;
+            color: #1a202c;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .slide h2 {
+            font-size: 2.5em;
+            color: #4c4d92; /* Cor inspirada no design */
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .slide h3 {
+            font-size: 2em;
+            color: #4a5568;
+            margin-bottom: 15px;
+        }
+
+        .slide p, .slide li {
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .slide ul {
+            text-align: left;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .slide li {
+            margin-bottom: 10px;
+            list-style-position: inside;
+        }
+
+        .image-placeholder {
+            width: 90%;
+            max-width: 500px;
+            height: 300px;
+            background: #e2e8f0;
+            border: 2px dashed #cbd5e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            border-radius: 15px; /* Bordas arredondadas */
+            font-style: italic;
+            color: #718096;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: #4c4d92; /* Cor principal inspirada no design */
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            margin: 0 5px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-btn:hover {
+            background: #6a5acd;
+            transform: translateY(-2px);
+        }
+
+        .slide-counter {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            z-index: 1000;
+        }
+
+        .gradient-box {
+            background: linear-gradient(135deg, #007bff 0%, #6a11cb 100%);
+            color: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+            max-width: 1000px;
+        }
+
+        .step {
+            background: #f8f9ff;
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid #e6f3ff;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .step-number {
+            background: linear-gradient(45deg, #007bff, #6a11cb);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-weight: bold;
+            font-size: 1.5em;
+        }
+
+        .title-slide {
+            background: linear-gradient(135deg, #007bff 0%, #6a11cb 100%);
+            color: white;
+        }
+
+        .title-slide h1, .title-slide p {
+            color: white;
+        }
+
+        .poca-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+            max-width: 800px;
+        }
+
+        .poca-item {
+            background: #4c4d92;
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .poca-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .poca-item h4 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .levels-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .level-card {
+            background: white;
+            border: 3px solid #4c4d92;
+            border-radius: 15px;
+            padding: 20px;
+            width: 300px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .level-card:hover {
+            transform: scale(1.05);
+        }
+
+        .level-card h4 {
+            color: #4c4d92;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="slide active title-slide">
+            <h1>Maratona Tech 2025</h1>
+            <p>Fase 1: Resolvendo Problemas com Inteligência Artificial</p>
+            <div class>
+
+                  <img height="300px"; weight="300px"; src="maratonatech1.jpg">
+            </div>
+        </div>
+        
+        <div class="slide">
+            <h2>Vamos Começar com um Problema...</h2>
+            <div>
+                <img src="800.png">
+            </div>
+            <p>Pensem em um problema que afeta a sua escola, seu bairro ou até o mundo.</p>
+            <p>Como, por exemplo, a **falta de comunicação** entre a escola e os estudantes.</p>
+            <p>Como resolveríamos isso?</p>
+        </div>
+
+        <div class="slide">
+            <h2>A Maratona Tech é a sua jornada para resolver isso!</h2>
+            <div>
+                 <img height="300px"; weight="300px"; src="tec.png">
+            </div>
+            <ul>
+                <li>🏆 Competição nacional para desenvolver soluções com tecnologia.</li>
+                <li>🎯 Desenvolver habilidades como pensamento crítico, colaboração e comunicação.</li>
+                <li>🚀 Conectar vocês às oportunidades do futuro.</li>
+            </ul>
+            <div class="gradient-box">
+                <p><strong>Tema 2025:</strong> Como a Inteligência Artificial pode ser usada por profissionais para resolver problemas do mundo real?</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2>Estrutura do Desafio</h2>
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h4>Aula 1</h4>
+                    <p>Preparamos vocês. Definimos problema e grupos.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h4>Entre Aulas</h4>
+                    <p>Vocês desenvolvem a solução, com apoio do professor.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h4>Aula 2</h4>
+                    <p>Apresentam a solução final para a turma.</p>
+                </div>
+            </div>
+            <div>
+                <img height="300px"; weight="300px"; src="oportunidades.png">
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2>O que é Inteligência Artificial?</h2>
+            <div>
+                <img height="300px"; weight="300px"; src="199312652.png">
+            </div>
+            <ul>
+                <li>🧠 Tecnologia que "aprende" e simula a inteligência humana.</li>
+                <li>⚡ <strong>IA Generativa:</strong> É a que cria textos, imagens e vídeos a partir de um comando.</li>
+                <li>💬 Você dá a ideia, ela te ajuda a materializá-la.</li>
+                <li>🔧 Exemplos: ChatGPT, DALL·E, Gemini.</li>
+            </ul>
+        </div>
+
+        <div class="slide">
+            <h2>Como Profissionais Usam a IA?</h2>
+            <div>
+                  <img height="300px"; weight="300px"; src="753x425.jpg">
+            </div>
+            <p>A IA é uma ferramenta poderosa em qualquer área:</p>
+            <ul>
+                <li><strong>Médicos</strong> para analisar exames.</li>
+                <li><strong>Professores</strong> para criar planos de aula.</li>
+                <li><strong>Designers</strong> para gerar ideias de logos.</li>
+            </ul>
+            <div class="gradient-box">
+                <p>A IA pode potencializar a criatividade e a produtividade de qualquer um!</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2>O que é um Prompt?</h2>
+            <div>
+                  <img height="300px"; weight="300px"; src="efetividade.jpg">
+            </div>
+            <p><strong>Prompt</strong> é o <strong>comando</strong> que você escreve para a IA, pedindo para ela fazer algo.</p>
+            <div class="gradient-box">
+                <p>O segredo para uma boa resposta é um <strong>bom prompt</strong>!</p>
+            </div>
+            <p>É como dar uma receita detalhada para um super chef de cozinha.</p>
+        </div>
+
+        <div class="slide">
+            <h2>Método POCA: Como Criar Prompts Incríveis</h2>
+            <div class="poca-box">
+                <div class="poca-item">
+                    <h4>P - Papel</h4>
+                    <p>Diga a IA quem ela deve ser.</p>
+                    <p>Ex: "Você é um profissional de marketing..."</p>
+                </div>
+                <div class="poca-item">
+                    <h4>O - Objetivo</h4>
+                    <p>Qual a tarefa que a IA deve executar?</p>
+                    <p>Ex: "...e seu objetivo é criar um cartaz..."</p>
+                </div>
+                <div class="poca-item">
+                    <h4>C - Contexto</h4>
+                    <p>Dê detalhes importantes para a IA.</p>
+                    <p>Ex: "...para anunciar a feira de ciências da escola."</p>
+                </div>
+                <div class="poca-item">
+                    <h4>A - Apresentação</h4>
+                    <p>Como você quer a resposta final?</p>
+                    <p>Ex: "...com linguagem jovem e emojis."</p>
+                </div>
+            </div>
+         
+        </div>
+
+        <div class="slide">
+            <h2>Exemplo Prático: Da ideia ao Resultado</h2>
+            <div>
+            </div>
+            <div class="gradient-box">
+                <h4>Problema:</h4>
+                <p>Avisos da escola são chatos e os alunos não leem.</p>
+                <h4>Solução com IA:</h4>
+                <p>Usar um prompt com o método POCA para criar um cartaz divertido e chamativo.</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2>Teste e Validação</h2>
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">📝</div>
+                    <h4>Teste</h4>
+                    <p>Verificar se a resposta da IA está correta, clara e alinhada com o que você pediu.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">✅</div>
+                    <h4>Validação</h4>
+                    <p>Perguntar: A resposta realmente resolveu o problema inicial? Faz sentido para o público?</p>
+                </div>
+            </div>
+            <div class="gradient-box">
+                <p><strong>Lembre-se:</strong> A IA pode cometer erros! O pensamento crítico humano é insubstituível.</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2>Níveis do Desafio</h2>
+            <div class="levels-container">
+                <div class="level-card">
+                    <h4>Nível 1 (6º e 7º)</h4>
+                    <p>🏫 Problemas da <strong>escola/bairro</strong>.</p>
+                    <p>Etapas: Problema, Profissional, Prompt, Teste.</p>
+                </div>
+                <div class="level-card">
+                    <h4>Nível 2 (8º e 9º)</h4>
+                    <p>🏙️ Problemas da <strong>cidade/estado</strong>.</p>
+                    <p>Etapas: Tudo do N1 + <strong>Refinar</strong> o prompt.</p>
+                </div>
+                <div class="level-card">
+                    <h4>Nível 3 (E. Médio)</h4>
+                    <p>🌍 Problemas do <strong>país/mundo</strong>.</p>
+                    <p>Etapas: Tudo do N2 + <strong>Documentar</strong> o processo e criar manual de uso.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2>Como vocês serão avaliados?</h2>
+            <div class="image-placeholder">
+                <img height="300px"; weight="300px"; src="54416054.png">
+            </div>
+            <div class="gradient-box">
+                <p>Sua pontuação será a soma de 3 categorias:</p>
+                <ul>
+                    <li><strong>Entrega (até 30 pontos)</strong></li>
+                    <li><strong>Trabalho em Grupo (até 30 pontos)</strong></li>
+                    <li><strong>Apresentação Oral (até 30 pontos)</strong></li>
+                </ul>
+                <p><strong>Bônus:</strong> O grupo mais votado pela turma ganha +10 pontos!</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2>Vamos começar? Formação de Grupos!</h2>
+            <div>
+                <img height="300px"; weight="300px"; src="1024x768.jpg">
+            </div>
+            <p>Forme grupo de até 5 estudantes e pensem juntos:</p>
+            <ul>
+                <li>Qual problema vamos resolver?</li>
+                <li>Que profissional seria ideal para essa tarefa?</li>
+                <li>Qual o nível de desafio vamos escolher? (N1, N2 ou N3)</li>
+            </ul>
+        </div>
+        
+        <div class="slide">
+            <h2>Próximos Passos</h2>
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">🎯</div>
+                    <h4>Hoje</h4>
+                    <p>Formar grupos, escolher problema e profissional.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">⚡</div>
+                    <h4>Entre Aulas</h4>
+                    <p>Criar, testar e validar o prompt.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">🎤</div>
+                    <h4>Aula 2</h4>
+                    <p>Apresentar a solução para a turma.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide title-slide">
+            <h2 id="til">Sua jornada na tecnologia começa agora!</h2>
+            <div>
+                 <img height="300px"; weight="300px"; src="Robótica.jpg">
+            </div>
+            <p>Desenvolvam habilidades, criem soluções e participem da maior competição tech do Brasil!</p>
+            <h1>Boa sorte na Maratona Tech 2025!</h1>
+        </div>
+    </div>
+
+    <div class="slide-counter">
+        <span id="current-slide">1</span> / <span id="total-slides">15</span>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" onclick="previousSlide()">← Anterior</button>
+        <button class="nav-btn" onclick="nextSlide()">Próximo →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        document.getElementById('total-slides').textContent = totalSlides;
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            document.getElementById('current-slide').textContent = currentSlide + 1;
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function previousSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                previousSlide();
+            }
+        });
+
+        showSlide(0);
+    </script>
+</body>
+</html>
